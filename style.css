@@ -1503,3 +1503,456 @@ footer::before {
         text-align: center;
     }
 }
+.modal-header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-bottom: 25px;
+    border-bottom: 3px solid var(--primary);
+    background: linear-gradient(135deg, var(--primary) 0%, #2a6fd0 100%);
+    margin: -40px -40px 30px -40px;
+    padding: 40px 40px 30px 40px;
+    border-radius: 15px 15px 0 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.modal-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="none"/><path d="M0,0 L100,100 M100,0 L0,100" stroke="rgba(255,255,255,0.1)" stroke-width="2"/></svg>');
+    opacity: 0.3;
+}
+
+.modal-icon {
+    font-size: 4.5rem;
+    margin-bottom: 20px;
+    background: rgba(255, 255, 255, 0.2);
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    backdrop-filter: blur(10px);
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.modal-header h2 {
+    color: white;
+    margin-bottom: 10px;
+    font-size: 2.2rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.modal-description {
+    color: #ffcc00;
+    font-weight: 600;
+    font-size: 1.3rem;
+    margin-bottom: 0;
+    font-style: italic;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.modal-body {
+    padding: 0 10px;
+}
+
+.modal-section {
+    margin-bottom: 35px;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    border-left: 5px solid var(--secondary);
+    transition: transform 0.3s ease;
+}
+
+.modal-section:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+.modal-section h3 {
+    color: var(--primary);
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 15px;
+    border-bottom: 2px dashed #eee;
+}
+
+.modal-section h3 i {
+    color: var(--secondary);
+    background: var(--light-orange);
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+}
+
+.modal-section p {
+    line-height: 1.8;
+    color: var(--dark);
+    font-size: 1.1rem;
+    margin-bottom: 0;
+}
+
+/* Grid Mata Kuliah dengan desain kartu */
+.mata-kuliah-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.mata-kuliah-item {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    padding: 18px 15px;
+    border-radius: 12px;
+    font-size: 1rem;
+    text-align: center;
+    border: 2px solid transparent;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    font-weight: 500;
+    color: var(--dark);
+}
+
+.mata-kuliah-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transition: left 0.6s;
+}
+
+.mata-kuliah-item:hover {
+    background: linear-gradient(135deg, var(--light-blue) 0%, #d4e6f7 100%);
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 10px 25px rgba(0, 71, 171, 0.15);
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.mata-kuliah-item:hover::before {
+    left: 100%;
+}
+
+.mata-kuliah-item:nth-child(odd) {
+    border-left: 4px solid var(--primary);
+}
+
+.mata-kuliah-item:nth-child(even) {
+    border-left: 4px solid var(--secondary);
+}
+
+/* Grid Info dengan desain lebih menarik */
+.modal-info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin: 40px 0;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    padding: 25px;
+    border-radius: 15px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 2px solid transparent;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+    position: relative;
+    overflow: hidden;
+}
+
+.info-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 5px;
+    height: 100%;
+    background: linear-gradient(to bottom, var(--primary), var(--secondary));
+}
+
+.info-item:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    border-color: var(--primary);
+}
+
+.info-icon {
+    background: linear-gradient(135deg, var(--primary) 0%, #2a6fd0 100%);
+    color: white;
+    width: 60px;
+    height: 60px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    box-shadow: 0 8px 20px rgba(0, 71, 171, 0.3);
+    flex-shrink: 0;
+    transition: all 0.3s;
+}
+
+.info-item:hover .info-icon {
+    transform: rotate(10deg) scale(1.1);
+    box-shadow: 0 12px 25px rgba(0, 71, 171, 0.4);
+}
+
+.info-content {
+    flex: 1;
+}
+
+.info-content h4 {
+    margin-bottom: 8px;
+    color: var(--primary);
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.info-content p {
+    color: var(--dark);
+    font-weight: 600;
+    margin-bottom: 0;
+    font-size: 1.1rem;
+    background: var(--light-blue);
+    padding: 8px 15px;
+    border-radius: 8px;
+    display: inline-block;
+    border-left: 3px solid var(--secondary);
+}
+
+/* Prospek Karir dengan tag cloud */
+.prospek-karir-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.karir-tag {
+    background: linear-gradient(135deg, var(--light-green) 0%, #d4edd9 100%);
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--primary);
+    border: 2px solid #c3e6cb;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.karir-tag::before {
+    content: '💼';
+    margin-right: 8px;
+    font-size: 1rem;
+}
+
+.karir-tag:hover {
+    background: linear-gradient(135deg, #28a745 0%, #218838 100%);
+    color: white;
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+    border-color: #28a745;
+}
+
+/* Tombol Modal dengan desain lebih menarik */
+.modal-actions {
+    display: flex;
+    gap: 25px;
+    justify-content: center;
+    margin-top: 50px;
+    padding-top: 35px;
+    border-top: 3px dashed #eee;
+    flex-wrap: wrap;
+}
+
+.btn-modal-daftar {
+    background: linear-gradient(135deg, var(--secondary) 0%, #ff8533 100%);
+    color: white;
+    padding: 18px 35px;
+    border-radius: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    font-size: 1.2rem;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(255, 107, 0, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-modal-daftar::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.6s;
+}
+
+.btn-modal-daftar:hover {
+    background: linear-gradient(135deg, #e05a00 0%, #ff8533 100%);
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 15px 35px rgba(255, 107, 0, 0.4);
+    color: white;
+}
+
+.btn-modal-daftar:hover::before {
+    left: 100%;
+}
+
+.btn-modal-close {
+    background: linear-gradient(135deg, #6c757d 0%, #5a6268 100%);
+    color: white;
+    border: none;
+    padding: 18px 35px;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    font-size: 1.2rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 10px 25px rgba(108, 117, 125, 0.3);
+}
+
+.btn-modal-close:hover {
+    background: linear-gradient(135deg, #5a6268 0%, #6c757d 100%);
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 15px 35px rgba(108, 117, 125, 0.4);
+}
+
+/* Animasi untuk modal */
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-50px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.modal-content {
+    animation: modalSlideIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Responsive Modal */
+@media (max-width: 768px) {
+    .modal-content {
+        padding: 20px;
+        margin: 10% auto;
+        width: 95%;
+        max-height: 85vh;
+    }
+    
+    .modal-header {
+        margin: -20px -20px 20px -20px;
+        padding: 30px 20px;
+    }
+    
+    .modal-header h2 {
+        font-size: 1.8rem;
+    }
+    
+    .modal-icon {
+        width: 80px;
+        height: 80px;
+        font-size: 3.5rem;
+    }
+    
+    .mata-kuliah-grid {
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 12px;
+    }
+    
+    .modal-info-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .modal-actions {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .btn-modal-daftar,
+    .btn-modal-close {
+        width: 100%;
+        text-align: center;
+        justify-content: center;
+        padding: 16px 25px;
+        font-size: 1.1rem;
+    }
+    
+    .modal-section {
+        padding: 20px;
+    }
+    
+    .info-item {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 576px) {
+    .modal-content {
+        padding: 15px;
+    }
+    
+    .modal-icon {
+        width: 70px;
+        height: 70px;
+        font-size: 3rem;
+    }
+    
+    .modal-header h2 {
+        font-size: 1.5rem;
+    }
+    
+    .modal-description {
+        font-size: 1.1rem;
+    }
+    
+    .mata-kuliah-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .mata-kuliah-item {
+        padding: 15px;
+    }
+    
+    .karir-tag {
+        font-size: 0.9rem;
+        padding: 8px 16px;
+    }
+}
