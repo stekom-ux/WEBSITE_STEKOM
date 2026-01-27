@@ -60,7 +60,293 @@ window.addEventListener('scroll', () => {
     });
 });
 
-// Event listener untuk tombol lihat detail program (jika ada)
+// Data Program Studi
+const programData = {
+    'manajemen': {
+        title: 'S1 Manajemen (S.M.)',
+        icon: '📊',
+        description: 'Memimpin dan Mengelola Bisnis ke Arah Kesuksesan',
+        fullDescription: 'Program studi Manajemen dirancang untuk menghasilkan lulusan yang mampu mengelola organisasi dan bisnis dengan efektif, kreatif, dan beretika.',
+        mataKuliah: [
+            'Manajemen Strategik',
+            'Manajemen Keuangan',
+            'Manajemen Pemasaran',
+            'Manajemen Sumber Daya Manusia',
+            'Manajemen Operasional',
+            'Kewirausahaan',
+            'Perilaku Organisasi',
+            'Manajemen Perubahan'
+        ],
+        prospekKarir: 'Manajer, Konsultan Bisnis, Wirausaha, HRD, Marketing Manager, Business Analyst',
+        durasi: '8 Semester (4 Tahun)',
+        akreditasi: 'Akreditasi BAN-PT'
+    },
+    'akuntansi-pajak': {
+        title: 'D4 Akuntansi Perpajakan',
+        icon: '💰',
+        description: 'Menjadi Ahli Pajak dan Strategi Keuangan Masa Depan',
+        fullDescription: 'Program studi yang fokus pada pengembangan kompetensi di bidang akuntansi perpajakan untuk menghadapi tantangan sistem perpajakan modern.',
+        mataKuliah: [
+            'Akuntansi Pajak',
+            'Perpajakan Internasional',
+            'Audit Perpajakan',
+            'Hukum Pajak',
+            'Akuntansi Keuangan Menengah',
+            'Perencanaan Pajak',
+            'Sistem Informasi Perpajakan',
+            'Pajak Daerah dan Retribusi'
+        ],
+        prospekKarir: 'Konsultan Pajak, Account Representative, Tax Manager, Auditor Pajak, Analis Perpajakan',
+        durasi: '8 Semester (4 Tahun)',
+        akreditasi: 'Akreditasi BAN-PT'
+    },
+    'akuntansi': {
+        title: 'S1 Akuntansi',
+        icon: '📈',
+        description: 'Menjadi Ahli Keuangan yang Terpercaya',
+        fullDescription: 'Program studi yang menghasilkan lulusan dengan kompetensi di bidang akuntansi, auditing, dan sistem informasi akuntansi.',
+        mataKuliah: [
+            'Akuntansi Keuangan',
+            'Akuntansi Biaya',
+            'Auditing',
+            'Akuntansi Manajemen',
+            'Sistem Informasi Akuntansi',
+            'Akuntansi Perpajakan',
+            'Akuntansi Sektor Publik',
+            'Analisis Laporan Keuangan'
+        ],
+        prospekKarir: 'Akuntan Publik, Auditor Internal, Financial Analyst, Tax Consultant, Cost Accountant',
+        durasi: '8 Semester (4 Tahun)',
+        akreditasi: 'Akreditasi BAN-PT'
+    },
+    'bisnis': {
+        title: 'S1 Bisnis (S.Bns.)',
+        icon: '💼',
+        description: 'Mengembangkan Ide Bisnis Menjadi Realita',
+        fullDescription: 'Program studi yang mengembangkan kemampuan analitis dan strategis dalam pengambilan keputusan bisnis di era digital.',
+        mataKuliah: [
+            'Bisnis Digital',
+            'Strategi Bisnis',
+            'Pemasaran Digital',
+            'Analisis Bisnis',
+            'Kewirausahaan Digital',
+            'Manajemen Rantai Pasok',
+            'Business Intelligence',
+            'Studi Kelayakan Bisnis'
+        ],
+        prospekKarir: 'Business Development, Entrepreneur, Digital Marketing Specialist, Business Consultant, Project Manager',
+        durasi: '8 Semester (4 Tahun)',
+        akreditasi: 'Akreditasi BAN-PT'
+    },
+    'hukum': {
+        title: 'S1 Hukum (S.H.)',
+        icon: '⚖️',
+        description: 'Memahami dan Menerapkan Hukum dengan Adil',
+        fullDescription: 'Program studi yang menghasilkan sarjana hukum dengan pemahaman mendalam tentang sistem hukum dan penerapannya.',
+        mataKuliah: [
+            'Hukum Perdata',
+            'Hukum Pidana',
+            'Hukum Tata Negara',
+            'Hukum Administrasi Negara',
+            'Hukum Internasional',
+            'Hukum Bisnis',
+            'Hukum Hak Asasi Manusia',
+            'Teknik Perundang-undangan'
+        ],
+        prospekKarir: 'Pengacara, Notaris, Legal Consultant, Hakim, Jaksa, Corporate Lawyer',
+        durasi: '8 Semester (4 Tahun)',
+        akreditasi: 'Akreditasi BAN-PT'
+    },
+    'sipil': {
+        title: 'S1 Teknik Sipil (S.T.)',
+        icon: '🏗️',
+        description: 'Membangun Infrastruktur Masa Depan',
+        fullDescription: 'Program studi yang menghasilkan sarjana teknik sipil yang mampu merancang, membangun, dan memelihara infrastruktur.',
+        mataKuliah: [
+            'Mekanika Teknik',
+            'Struktur Beton',
+            'Struktur Baja',
+            'Mekanika Tanah',
+            'Teknik Pondasi',
+            'Manajemen Konstruksi',
+            'Teknik Transportasi',
+            'Hidrologi dan Hidrolika'
+        ],
+        prospekKarir: 'Site Engineer, Structural Engineer, Project Manager, Konsultan Konstruksi, Quality Control Engineer',
+        durasi: '8 Semester (4 Tahun)',
+        akreditasi: 'Akreditasi BAN-PT'
+    },
+    'informatika': {
+        title: 'S1 Teknik Informatika (S.Kom.)',
+        icon: '💻',
+        description: 'Menciptakan Solusi Teknologi Inovatif',
+        fullDescription: 'Program studi yang fokus pada pengembangan perangkat lunak, kecerdasan buatan, dan sistem informasi.',
+        mataKuliah: [
+            'Algoritma dan Pemrograman',
+            'Struktur Data',
+            'Basis Data',
+            'Jaringan Komputer',
+            'Kecerdasan Buatan',
+            'Pemrograman Web',
+            'Rekayasa Perangkat Lunak',
+            'Sistem Operasi'
+        ],
+        prospekKarir: 'Software Developer, Data Scientist, Network Engineer, System Analyst, IT Consultant',
+        durasi: '8 Semester (4 Tahun)',
+        akreditasi: 'Akreditasi BAN-PT'
+    },
+    'dkv': {
+        title: 'S1 Desain Komunikasi Visual (S.Ds.)',
+        icon: '🎨',
+        description: 'Menyampaikan Pesan melalui Visual yang Kreatif',
+        fullDescription: 'Program studi yang mengembangkan kemampuan kreatif dalam menyampaikan pesan melalui media visual.',
+        mataKuliah: [
+            'Dasar-dasar Desain',
+            'Tipografi',
+            'Fotografi',
+            'Ilustrasi',
+            'Animasi',
+            'Desain Grafis',
+            'Multimedia',
+            'Branding dan Identitas Visual'
+        ],
+        prospekKarir: 'Graphic Designer, UI/UX Designer, Illustrator, Animator, Creative Director',
+        durasi: '8 Semester (4 Tahun)',
+        akreditasi: 'Akreditasi BAN-PT'
+    },
+    'teknokom': {
+        title: 'D3 Teknologi Komputer (T.Kom.)',
+        icon: '🖥️',
+        description: 'Mengelola Sistem Teknologi untuk Bisnis dan Organisasi',
+        fullDescription: 'Program studi vokasi yang mempersiapkan tenaga ahli madya di bidang teknologi komputer.',
+        mataKuliah: [
+            'Pemrograman Dasar',
+            'Jaringan Komputer Dasar',
+            'Administrasi Sistem',
+            'Keamanan Jaringan',
+            'Database Administration',
+            'Cloud Computing',
+            'Troubleshooting Hardware',
+            'IT Support'
+        ],
+        prospekKarir: 'Network Administrator, System Administrator, IT Support, Database Administrator, Technical Support',
+        durasi: '6 Semester (3 Tahun)',
+        akreditasi: 'Akreditasi BAN-PT'
+    },
+    'sistem-info': {
+        title: 'S1 Sistem Informasi (S.Kom.)',
+        icon: '📱',
+        description: 'Menjembatani Bisnis dan Teknologi',
+        fullDescription: 'Program studi yang fokus pada integrasi teknologi informasi dengan proses bisnis.',
+        mataKuliah: [
+            'Analisis Sistem Informasi',
+            'Perancangan Sistem Informasi',
+            'Manajemen Proyek TI',
+            'E-Business',
+            'Data Warehouse',
+            'ERP',
+            'IT Governance',
+            'Business Process Management'
+        ],
+        prospekKarir: 'System Analyst, Business Analyst, IT Project Manager, ERP Consultant, Database Administrator',
+        durasi: '8 Semester (4 Tahun)',
+        akreditasi: 'Akreditasi BAN-PT'
+    },
+    'sistem-komputer': {
+        title: 'S1 Sistem Komputer',
+        icon: '🔧',
+        description: 'Menjembatani Dunia Digital dan Fisik',
+        fullDescription: 'Program studi yang mempelajari integrasi hardware dan software dalam sistem komputer.',
+        mataKuliah: [
+            'Arsitektur Komputer',
+            'Sistem Embedded',
+            'Robotika',
+            'Internet of Things',
+            'Sistem Digital',
+            'Mikroprosesor',
+            'Jaringan Sensor',
+            'Keamanan Sistem'
+        ],
+        prospekKarir: 'Embedded System Engineer, IoT Developer, Hardware Engineer, Network Security Specialist, Robotics Engineer',
+        durasi: '8 Semester (4 Tahun)',
+        akreditasi: 'Akreditasi BAN-PT'
+    }
+};
+
+// Modal elements
+const modal = document.getElementById('programModal');
+const modalContent = document.getElementById('modalContent');
+const closeModal = document.querySelector('.close-modal');
+
+// Function to show program detail
+function showProgramDetail(programId) {
+    const program = programData[programId];
+    
+    if (!program) return;
+    
+    // Create modal content
+    const content = `
+        <div class="modal-header">
+            <div class="modal-icon">${program.icon}</div>
+            <h2>${program.title}</h2>
+            <p class="modal-description">${program.description}</p>
+        </div>
+        
+        <div class="modal-body">
+            <div class="modal-section">
+                <h3><i class="fas fa-info-circle"></i> Deskripsi Program</h3>
+                <p>${program.fullDescription}</p>
+            </div>
+            
+            <div class="modal-section">
+                <h3><i class="fas fa-book"></i> Mata Kuliah Utama</h3>
+                <div class="mata-kuliah-grid">
+                    ${program.mataKuliah.map(item => `<span class="mata-kuliah-item">${item}</span>`).join('')}
+                </div>
+            </div>
+            
+            <div class="modal-section">
+                <h3><i class="fas fa-briefcase"></i> Prospek Karir</h3>
+                <p>${program.prospekKarir}</p>
+            </div>
+            
+            <div class="modal-info-grid">
+                <div class="info-item">
+                    <div class="info-icon"><i class="fas fa-clock"></i></div>
+                    <div class="info-content">
+                        <h4>Durasi Studi</h4>
+                        <p>${program.durasi}</p>
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <div class="info-icon"><i class="fas fa-award"></i></div>
+                    <div class="info-content">
+                        <h4>Akreditasi</h4>
+                        <p>${program.akreditasi}</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="modal-actions">
+                <a href="https://pmb.stekom.ac.id/pendaftaran/5757" target="_blank" class="btn-modal-daftar">
+                    <i class="fas fa-file-signature"></i> Daftar Program Ini
+                </a>
+                <button class="btn-modal-close">Tutup</button>
+            </div>
+        </div>
+    `;
+    
+    modalContent.innerHTML = content;
+    modal.style.display = 'block';
+    
+    // Add event listener to close button in modal
+    document.querySelector('.btn-modal-close')?.addEventListener('click', () => {
+        modal.style.display = 'none';
+    });
+}
+
+// Event listener untuk tombol lihat detail program
 document.querySelectorAll('.btn-program').forEach(button => {
     button.addEventListener('click', function() {
         const programId = this.getAttribute('data-program');
@@ -68,30 +354,24 @@ document.querySelectorAll('.btn-program').forEach(button => {
     });
 });
 
-// Event listener untuk tombol DAFTAR SEKARANG di bagian pendaftaran
-document.querySelectorAll('a[href="https://pmb.stekom.ac.id/pendaftaran/5757"]').forEach(link => {
-    // Menambahkan event listener untuk tracking klik (opsional)
-    link.addEventListener('click', function() {
-        console.log('Tombol daftar diklik, menuju ke PMB STEKOM');
-    });
+// Close modal when clicking X
+closeModal.addEventListener('click', function() {
+    modal.style.display = 'none';
 });
 
-// Close modal when clicking X (jika ada modal)
-const modal = document.getElementById('programModal');
-const closeModal = document.querySelector('.close-modal');
-
-if(closeModal && modal) {
-    closeModal.addEventListener('click', function() {
+// Close modal when clicking outside
+window.addEventListener('click', function(event) {
+    if (event.target === modal) {
         modal.style.display = 'none';
-    });
+    }
+});
 
-    // Close modal when clicking outside
-    window.addEventListener('click', function(event) {
-        if (event.target === modal) {
-            modal.style.display = 'none';
-        }
-    });
-}
+// Close modal with Escape key
+document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape') {
+        modal.style.display = 'none';
+    }
+});
 
 // Animation on scroll
 document.addEventListener('DOMContentLoaded', function() {
